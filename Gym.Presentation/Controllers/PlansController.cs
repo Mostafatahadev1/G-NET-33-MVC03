@@ -1,14 +1,15 @@
-﻿using Gym.DataAccess.Repositries;
+﻿using Gym.DataAccess.Entities;
+using Gym.DataAccess.Repositries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gym.Presentation.Controllers
 {
-    public class PlansController(IPlanRepository planRepo) : Controller
+    public class PlansController(IRepository<Plan> Plans) : Controller
     {
         public async Task<IActionResult> Index()
         {
-            var plans = await planRepo.GetAllAsync();
-            return View(plans);
+            var items = await Plans.GetAllAsync();
+            return View(items);
         }
 
         public async Task<IActionResult> Details(int id)
@@ -18,7 +19,7 @@ namespace Gym.Presentation.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            var plan = await planRepo.GetByIdAsync(id);
+            var plan = await    Plans.GetByIdAsync(id);
 
             if (plan == null)
             {

@@ -23,6 +23,8 @@ namespace Gym.DataAccess.Repositries
 
             services.AddScoped<IPlanRepository, PlanRepository>();
 
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
             return services;
         }
     }
